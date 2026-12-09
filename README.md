@@ -89,6 +89,18 @@ hanoi-route-finder/
    ```bash
    HOST=0.0.0.0 PORT=8080 python3 app.py
    ```
+   to deploy:
+gcloud run deploy hanoi-route-finder \
+  --source /Users/trieuquangvinh/Documents/30066679/hanoi-route-finder \
+  --project hanoi-server-hosting \
+  --region asia-southeast1 \
+  --platform managed \
+  --allow-unauthenticated \
+  --memory 2Gi \
+  --cpu 1 \
+  --timeout 300
+
+
 
 2. **Open in your browser**:
    * Standard Navigation UI: `http://127.0.0.1:8000`
