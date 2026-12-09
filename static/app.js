@@ -183,7 +183,7 @@ function enforceHanoiMapBounds() {
   if (!map) return;
   // `inside = true` computes the minimum zoom at which the viewport stays 100% inside Hanoi
   const fitInsideZoom = map.getBoundsZoom(MAX_BOUNDS_LATLNG, true);
-  const strictMinZoom = Math.max(11, Number.isFinite(fitInsideZoom) ? fitInsideZoom : 11);
+  const strictMinZoom = Math.max(12, Number.isFinite(fitInsideZoom) ? fitInsideZoom : 12);
   map.setMinZoom(strictMinZoom);
   if (map.getZoom() < strictMinZoom) {
     map.setZoom(strictMinZoom, { animate: false });
@@ -205,10 +205,10 @@ function renderHanoiScopeMask() {
   hanoiMaskLayerGroup.clearLayers();
 
   const worldOuter = [
-    [-90, -180],
-    [90, -180],
-    [90, 180],
-    [-90, 180],
+    [-85, -180],
+    [85, -180],
+    [85, 180],
+    [-85, 180],
   ];
 
   // Solid inverted mask outside Hanoi's administrative polygon so neighboring provinces
@@ -258,8 +258,8 @@ function initMap() {
 
   map = L.map("map", {
     center: DEFAULT_CENTER,
-    zoom: 12,
-    minZoom: 11,
+    zoom: 12.5,
+    minZoom: 12,
     maxZoom: 18,
     zoomSnap: 0.25,
     zoomDelta: 0.5,
