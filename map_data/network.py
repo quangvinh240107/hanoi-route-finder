@@ -36,9 +36,16 @@ HANOI_BOUNDARY_RING: List[Tuple[float, float]] = [
     (21.102, 105.948),
     (21.088, 105.988),
     (21.055, 106.025),
-    (20.995, 105.985),
-    (20.945, 105.932),
-    (20.915, 105.895),
+    (21.003, 105.995),
+    (20.964, 105.985),
+    (20.964, 105.961),
+    (20.967, 105.949),
+    (20.968, 105.935),
+    (20.969, 105.927),
+    (20.947, 105.924),
+    (20.933, 105.912),
+    (20.913, 105.905),
+    (20.900, 105.892),
     (20.865, 105.915),
     (20.805, 105.928),
     (20.745, 105.948),
@@ -59,6 +66,20 @@ HANOI_BOUNDARY_RING: List[Tuple[float, float]] = [
     (21.025, 105.385),
     (21.055, 105.334),
 ]
+
+_ACTIVE_HANOI_RINGS: List[Sequence[Tuple[float, float]]] = [HANOI_BOUNDARY_RING]
+
+
+def set_hanoi_boundary_rings(rings: Sequence[Sequence[Sequence[float]]]) -> None:
+    """Update active backend boundary rings (e.g. from exact OSM GeoJSON)."""
+    global _ACTIVE_HANOI_RINGS
+    parsed: List[Sequence[Tuple[float, float]]] = []
+    for ring in rings or ():
+        pts = [(float(pt[0]), float(pt[1])) for pt in ring if len(pt) >= 2]
+        if len(pts) >= 4:
+            parsed.append(pts)
+    if parsed:
+        _ACTIVE_HANOI_RINGS = parsed
 
 
 def _point_in_ring(lat: float, lon: float, ring: Sequence[Tuple[float, float]]) -> bool:
@@ -86,7 +107,7 @@ def is_inside_hanoi(lat: float, lon: float) -> bool:
         and HANOI_BOUNDS["west"] <= lon <= HANOI_BOUNDS["east"]
     ):
         return False
-    return _point_in_ring(lat, lon, HANOI_BOUNDARY_RING)
+    return any(_point_in_ring(lat, lon, ring) for ring in _ACTIVE_HANOI_RINGS)
 
 
 def distance_metres(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

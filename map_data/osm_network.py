@@ -25,7 +25,7 @@ ROAD_TYPES = (
 DRIVABLE = set(ROAD_TYPES) | {f"{name}_link" for name in ROAD_TYPES}
 
 CELL = 0.005  # spatial index cell size in degrees (roughly 500 m)
-MAX_SNAP_METRES = 1000.0
+MAX_SNAP_METRES = 400.0
 
 
 def _direction(tags: Dict[str, str]) -> int:
@@ -221,7 +221,7 @@ class OsmRoadNetwork:
         start = self.nearest_node(start_lat, start_lon)
         end = self.nearest_node(end_lat, end_lon)
         if start is None or end is None:
-            raise ValueError("No road within 1 km of the selected point.")
+            raise ValueError("No road within 400 m of the selected point.")
 
         path, road_metres = find_route_path(self.graph, start[0], end[0])
         if not path:

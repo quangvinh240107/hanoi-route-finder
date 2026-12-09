@@ -24,7 +24,12 @@ from algorithms.smart_search import (
 )
 from benchmarks.benchmarks import BENCHMARK_PRESETS, run_preset_benchmark
 from map_data.fallback_network import compute_fallback_dijkstra_route
-from map_data.network import HANOI_BOUNDARY_RING, distance_metres, is_inside_hanoi
+from map_data.network import (
+    HANOI_BOUNDARY_RING,
+    distance_metres,
+    is_inside_hanoi,
+    set_hanoi_boundary_rings,
+)
 from map_data.osm_network import OsmRoadNetwork, load_road_network
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -88,6 +93,7 @@ def get_hanoi_boundary_rings() -> Any:
                         rings.append([[lat, lon] for lon, lat in poly[0]])
             if rings:
                 _CACHED_HANOI_RINGS = rings
+                set_hanoi_boundary_rings(rings)
                 return rings
     except Exception:
         pass

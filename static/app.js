@@ -30,9 +30,16 @@ const HANOI_FALLBACK_RING = [
   [21.102, 105.948],
   [21.088, 105.988],
   [21.055, 106.025],
-  [20.995, 105.985],
-  [20.945, 105.932],
-  [20.915, 105.895],
+  [21.003, 105.995],
+  [20.964, 105.985],
+  [20.964, 105.961],
+  [20.967, 105.949],
+  [20.968, 105.935],
+  [20.969, 105.927],
+  [20.947, 105.924],
+  [20.933, 105.912],
+  [20.913, 105.905],
+  [20.900, 105.892],
   [20.865, 105.915],
   [20.805, 105.928],
   [20.745, 105.948],
@@ -627,10 +634,10 @@ async function findRoute() {
       end_lon: String(state.end.lon),
     });
     const res = await fetch(`/api/route?${qs.toString()}`);
-    if (!res.ok) {
-      throw new Error(`Route API failed (${res.status})`);
-    }
     const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || `Route API failed (${res.status})`);
+    }
 
     route = {
       coords: data.coords || [[state.start.lat, state.start.lon], [state.end.lat, state.end.lon]],
@@ -639,9 +646,12 @@ async function findRoute() {
       singlePoint: Boolean(data.singlePoint),
     };
     devState.lastRouteTelemetry = data.telemetry || null;
-  } catch (_) {
+  } catch (err) {
     route = null;
     devState.lastRouteTelemetry = null;
+    if (err && err.message && !err.message.startsWith("Route API failed")) {
+      notice(err.message, true);
+    }
   }
 
   renderResult();
