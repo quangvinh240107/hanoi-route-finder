@@ -1034,7 +1034,7 @@ function initDevMode() {
 // Verify whether resolved geolocation coordinates lie inside Hanoi and show a notice if not.
 function handleResolvedLocation(lat, lon) {
   if (!isInsideHanoi(lat, lon)) {
-    notice("Hiện tại bạn đang không ở trong Hà Nội.", true);
+    notice("You are not currently in Hanoi.", true);
     return false;
   }
   return true;
@@ -1045,7 +1045,7 @@ async function useCurrentLocation() {
   const btn = $("use-current-loc");
   const labelEl = $("use-current-loc-label");
   if (!navigator.geolocation) {
-    notice("Trình duyệt không hỗ trợ định vị GPS.", true);
+    notice("Your browser does not support GPS location.", true);
     return;
   }
 
@@ -1086,13 +1086,13 @@ async function useCurrentLocation() {
     await choose("start", resolvedLabel, lat, lon);
   } catch (err) {
     if (err && err.code === 1) {
-      notice("Không thể truy cập vị trí. Vui lòng cấp quyền định vị cho trình duyệt.", true);
+      notice("Unable to access your location. Please grant location permission to the browser.", true);
     } else if (err && err.code === 2) {
-      notice("Không xác định được vị trí hiện tại của thiết bị.", true);
+      notice("Your device's current location could not be determined.", true);
     } else if (err && err.code === 3) {
-      notice("Hết thời gian chờ lấy vị trí hiện tại. Vui lòng thử lại.", true);
+      notice("Timed out while getting your current location. Please try again.", true);
     } else {
-      notice("Không thể lấy vị trí hiện tại.", true);
+      notice("Unable to get your current location.", true);
     }
   } finally {
     if (btn) btn.disabled = false;
