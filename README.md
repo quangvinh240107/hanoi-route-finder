@@ -40,6 +40,7 @@ A full-stack web application for **turn-by-turn route finding, smart Vietnamese 
 ```text
 hanoi-route-finder/
 ├── app.py                        # Multi-threaded HTTP server (ThreadingHTTPServer) & REST API
+├── Dockerfile                    # Container image definition for Google Cloud Run deployment
 ├── README.md                     # Project documentation
 ├── algorithms/
 │   ├── graph.py                  # Directed weighted adjacency-list Graph class
