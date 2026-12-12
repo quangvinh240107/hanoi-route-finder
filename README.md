@@ -108,7 +108,7 @@ gcloud run deploy hanoi-route-finder \
 
 3. **Run CLI unit tests & benchmarks**:
    ```bash
-   python3 benchmarks/test_bench_runner.py
+   python3 -m benchmarks.test_bench_runner
    ```
 
 ---
